@@ -1,0 +1,75 @@
+AWS Certified Machine Learning Engineer - Associate (MLA-C01) Exam Guide
+
+The AWS Certified Machine Learning Engineer - Associate exam validates expertise in implementing and operationalizing ML solutions on AWS. It is intended for ML engineers who build, deploy, and maintain production ML systems using AWS services and MLOps best practices.
+
+Domain 1: Data Preparation and Feature Engineering (28%)
+
+Data preparation is the most time-consuming phase of ML projects, often consuming 60-80% of total project time. It encompasses data collection, exploration, cleaning, transformation, and splitting. The quality of training data directly determines the ceiling of model performance.
+
+Amazon S3 is the foundational storage layer for ML workloads on AWS. Data lakes built on S3 can store structured, semi-structured, and unstructured data at any scale. S3 supports lifecycle policies to automatically tier data between storage classes and versioning to track dataset changes over time.
+
+AWS Glue is a serverless data integration service that provides ETL (extract, transform, load) capabilities. Glue Crawlers automatically infer schema from data in S3 and register it in the AWS Glue Data Catalog. Glue ETL jobs run Apache Spark code to transform large datasets without managing cluster infrastructure.
+
+Amazon Athena is a serverless interactive query service that uses standard SQL to query data directly in S3. Athena integrates with the Glue Data Catalog for schema management. It uses columnar formats like Parquet and ORC for cost-efficient, high-performance queries on large datasets.
+
+AWS Lake Formation simplifies the setup of secure data lakes. It provides fine-grained access control at the column, row, and cell level using AWS IAM and Lake Formation permissions. This enables teams to share the same data lake while enforcing data governance policies across different user groups.
+
+Feature engineering transforms raw data into informative features that improve model performance. Techniques include normalization and standardization, one-hot encoding of categorical variables, binning continuous variables, creating interaction features, and extracting date-time components.
+
+Amazon SageMaker Feature Store is a fully managed repository for ML features. It supports both online (low-latency retrieval for real-time inference) and offline (batch retrieval for training) stores. Feature Store ensures feature consistency between training and serving, preventing training-serving skew.
+
+Handling imbalanced datasets is critical for classification problems where one class is much more common. Techniques include oversampling the minority class (SMOTE), undersampling the majority class, using class weights in the loss function, and selecting evaluation metrics (F1, PR-AUC) that are not skewed by class imbalance.
+
+Domain 2: ML Model Development (26%)
+
+Amazon SageMaker is AWS's fully managed platform for building, training, and deploying ML models. SageMaker provides a managed Jupyter notebook environment (SageMaker Studio), built-in algorithms, support for custom training code in any framework (TensorFlow, PyTorch, scikit-learn, XGBoost), and automated model tuning.
+
+SageMaker Training Jobs run training code on managed ML compute instances. You specify the training script, the input data channels pointing to S3, the instance type and count, and the output path. SageMaker handles provisioning the compute, copying data, running the job, and saving model artifacts back to S3.
+
+SageMaker Automatic Model Tuning (hyperparameter optimization) uses Bayesian optimization, random search, or Hyperband to find the best hyperparameter configuration. You define the hyperparameter ranges, the metric to optimize, and the budget (max training jobs). AMT reduces the time and cost of manual hyperparameter search.
+
+SageMaker Experiments tracks training runs, metrics, and artifacts in a structured way. Each training job can be associated with an Experiment and a Trial. This provides reproducibility, enables comparison across runs, and creates an audit trail for model development.
+
+SageMaker Debugger captures real-time training metrics such as loss, accuracy, and gradient norms. It can detect training anomalies automatically including gradient explosion, vanishing gradients, overfitting, and poor weight initialization. Debugger can stop training early when a problem is detected.
+
+SageMaker Clarify integrates bias detection and explainability into the model development workflow. Pre-training bias metrics identify imbalances in the training data before model training begins. Post-training bias metrics evaluate whether the trained model produces biased outputs across demographic groups. SHAP values provide feature attribution for individual predictions.
+
+Domain 3: Deployment and Orchestration (22%)
+
+SageMaker Real-Time Inference endpoints host ML models behind a persistent HTTPS endpoint with auto-scaling. You specify the model artifact, container image, instance type, and scaling configuration. Endpoints support A/B testing through traffic splitting across multiple model variants.
+
+SageMaker Serverless Inference is a pay-per-use inference option that automatically scales to zero when not in use. It is suitable for workloads with intermittent or unpredictable traffic. Cold start latency (typically a few seconds) makes it unsuitable for latency-sensitive real-time applications.
+
+SageMaker Batch Transform runs inference on large datasets stored in S3. It is the appropriate choice when you need to score an entire dataset rather than single records in real time. Batch Transform provisions compute, runs inference, saves results to S3, and tears down the compute when complete.
+
+SageMaker Pipelines is a CI/CD service for ML workflows. A Pipeline is a directed acyclic graph (DAG) of steps including data processing, training, evaluation, model registration, and deployment. Pipelines can be triggered manually, on a schedule, or by events such as new data arriving in S3.
+
+SageMaker Model Registry stores versioned model artifacts with approval status (Pending, Approved, Rejected). It serves as the central hub for model governance, enabling MLOps workflows where approved models are automatically deployed to staging and production environments.
+
+MLOps practices for ML workflows include version controlling code and data, automating training and deployment pipelines, enforcing model approval gates, maintaining separate environments (development, staging, production), and implementing automated testing of model quality before deployment.
+
+AWS Step Functions orchestrates multi-step workflows involving multiple AWS services. ML pipelines built with Step Functions can coordinate SageMaker training jobs, Lambda functions for data validation, SNS notifications for human approval steps, and DynamoDB for tracking pipeline state.
+
+Amazon ECR (Elastic Container Registry) stores Docker container images for custom training and inference code. SageMaker uses ECR images as the runtime environment for training jobs and inference endpoints. Custom containers allow teams to use any ML framework or library version.
+
+Domain 4: ML Solution Monitoring (24%)
+
+Model monitoring is critical in production ML systems because models degrade over time due to data drift, concept drift, and changes in the underlying data distribution. Without monitoring, model performance silently degrades and business decisions are made on stale predictions.
+
+Data drift occurs when the statistical distribution of input features changes between training time and inference time. For example, a fraud detection model trained on 2022 transaction patterns may perform poorly on 2024 transactions with different fraud patterns. Data drift does not require ground truth labels to detect.
+
+Concept drift occurs when the relationship between input features and the target variable changes over time. For example, a credit scoring model's definition of "creditworthy" may change during an economic recession. Concept drift requires ground truth labels to detect, which may lag by weeks or months.
+
+Amazon SageMaker Model Monitor continuously monitors model inputs and outputs against a baseline computed from training data. It detects data quality issues (missing values, type mismatches, distribution drift) and model quality issues (accuracy degradation when ground truth is available). Model Monitor emits CloudWatch metrics and can trigger CloudWatch Alarms.
+
+SageMaker Model Monitor supports four monitoring types: data quality monitoring (detects feature distribution drift using statistical metrics like KL divergence), model quality monitoring (compares predictions to ground truth), bias drift monitoring (detects changes in fairness metrics over time), and feature attribution drift monitoring (detects changes in SHAP values).
+
+Amazon CloudWatch is the primary observability service for AWS workloads. For ML systems, CloudWatch collects endpoint metrics including invocation count, latency (p50, p90, p99), error rate, and model-specific metrics. CloudWatch Alarms can trigger SNS notifications or Lambda functions when thresholds are breached.
+
+Amazon CloudWatch Logs captures logs from SageMaker training jobs, processing jobs, and inference endpoints. Structured logging with CloudWatch Logs Insights enables querying and analysis of logs across large numbers of model invocations. Log retention policies manage storage costs.
+
+Retraining triggers should be defined based on monitoring signals. Automated retraining can be triggered when data drift exceeds a threshold, model quality drops below a minimum acceptable level, a scheduled retraining interval elapses, or significant new labeled data becomes available. SageMaker Pipelines and EventBridge can automate retraining workflows.
+
+A/B testing in production allows comparison of a new model version against the current production model by splitting live traffic. SageMaker endpoints support production variants with configurable traffic weights. Statistical significance tests on the observed performance difference determine when enough data has been collected to make a deployment decision.
+
+Canary deployments gradually shift traffic from the old model to the new model, typically starting with a small percentage (1-5%) and increasing if no issues are detected. This limits blast radius if the new model has a defect. SageMaker endpoint update operations support configurable traffic routing and rollback.

@@ -1,0 +1,74 @@
+AWS AI and Machine Learning Services - Comprehensive Overview
+
+AWS offers the broadest and deepest set of machine learning services and supporting cloud infrastructure. AWS AI/ML services are organized into three layers: AI Services (pre-trained APIs), ML Services (Amazon SageMaker for custom model development), and ML Frameworks & Infrastructure (deep learning AMIs, containers, and accelerated compute). This overview covers services tested in both the AWS AI Practitioner and ML Engineer certifications.
+
+AI Services Layer (Pre-Trained APIs)
+
+Amazon Rekognition
+Amazon Rekognition provides image and video analysis using pre-trained deep learning models without requiring ML expertise. Capabilities include: object and scene detection (identify thousands of objects, scenes, and activities), facial analysis and recognition (detect faces, analyze attributes like age range, emotions, and gender, compare faces for verification), celebrity recognition, text detection in images (OCR for signs, labels, and documents), content moderation (detecting unsafe or inappropriate content), and video analysis with streaming support. Rekognition is used in security, retail, media, and compliance applications.
+
+Amazon Comprehend
+Amazon Comprehend is a natural language processing (NLP) service that uses ML to find insights and relationships in text. Capabilities include: sentiment analysis (positive, negative, neutral, mixed), entity recognition (people, organizations, locations, dates, quantities), key phrase extraction, language detection (100+ languages), syntax analysis (parts of speech), topic modeling (LDA for discovering topics in document collections), and custom classification and entity recognition using your own training data with Amazon Comprehend Custom. Amazon Comprehend Medical is a specialized version for extracting medical information from clinical notes.
+
+Amazon Textract
+Amazon Textract goes beyond simple OCR to extract text, handwriting, and structured data from scanned documents. It identifies document structure including forms (key-value pairs) and tables (rows, columns, and cells). Textract supports analyzing IDs, invoices, receipts, tax forms, and medical records. The Queries feature allows you to ask natural language questions about the document to extract specific values. Textract is used in document processing automation, mortgage processing, insurance claims, and healthcare records management.
+
+Amazon Polly
+Amazon Polly converts text to lifelike speech using advanced deep learning technologies. It offers two voice engine types: Standard (concatenative synthesis) and Neural (neural TTS with more natural prosody). Polly supports 60+ voices across 30+ languages and allows customization with SSML (Speech Synthesis Markup Language) for pronunciation, speech rate, volume, and emphasis control. Polly is used in e-learning, accessibility features, announcement systems, and voice-enabled applications.
+
+Amazon Transcribe
+Amazon Transcribe is a speech-to-text service using automatic speech recognition (ASR). Features include: streaming transcription for real-time applications, batch transcription for recorded audio, speaker identification/diarization (who said what), custom vocabulary for domain-specific terms, language identification for multilingual audio, content redaction for PII, custom language models for improved accuracy in specialized domains, and Amazon Transcribe Medical for clinical speech recognition. Transcribe supports 100+ languages and dialects.
+
+Amazon Translate
+Amazon Translate is a neural machine translation service supporting 75+ languages. It provides real-time and batch translation APIs with Active Custom Translation for domain-specific customization using parallel text datasets. Translate is used in multilingual content platforms, customer support, document translation, and localization workflows.
+
+Amazon Lex
+Amazon Lex provides conversational AI capabilities for building chatbots and voice interfaces, using the same deep learning technologies that power Amazon Alexa. Key features include: automatic speech recognition (ASR) and natural language understanding (NLU), intent recognition and slot filling for extracting structured information from conversations, dialog management for multi-turn conversations, integration with Lambda for business logic, and deployment to multiple channels (web, mobile, Slack, Twitch). Lex V2 supports multiple languages in a single bot.
+
+Amazon Kendra
+Amazon Kendra is an intelligent enterprise search service powered by ML. Unlike keyword-based search, Kendra understands natural language questions and returns specific answers extracted from documents, not just document links. Kendra supports 40+ document types and data source connectors (S3, SharePoint, Confluence, ServiceNow, Salesforce, Google Drive). Kendra is relevant to the AI Practitioner exam as a managed alternative to building custom RAG pipelines using Bedrock Knowledge Bases.
+
+Amazon Personalize
+Amazon Personalize creates real-time personalization and recommendation systems. It uses the same ML technology used by Amazon.com for product recommendations. Personalize trains recommendation models on your interaction data (clicks, purchases, views) and user/item metadata. It supports multiple recommendation use cases: user personalization, similar items, next best action, trending items, and user segmentation for targeted marketing. Personalize provides a fully managed ML pipeline from data ingestion to real-time inference.
+
+Amazon Forecast
+Amazon Forecast applies ML to time-series forecasting without requiring ML expertise. It automatically evaluates multiple algorithms (ARIMA, ETS, NPTS, DeepAR+, CNN-QR, Prophet) and selects the best-performing model. Forecast supports related time series (weather, promotions) and item metadata to improve accuracy. Use cases include demand forecasting, inventory planning, resource allocation, energy demand prediction, and financial planning. Forecast is relevant to the AI Practitioner exam as a managed ML service for business forecasting.
+
+Amazon Fraud Detector
+Amazon Fraud Detector is a fully managed service for detecting online fraud using ML. It helps identify potentially fraudulent online activities including new account fraud, guest checkout fraud, and account takeover attempts. The service automatically trains a custom fraud detection model using your historical fraud data and Amazon's years of fraud detection experience. Fraud Detector outputs a fraud risk score and reasons for the score.
+
+Amazon Lookout for Metrics
+Amazon Lookout for Metrics automatically detects anomalies in business and operational metrics using ML. It connects to data sources (S3, Redshift, RDS, CloudWatch, SaaS services via AppFlow) and continuously monitors time-series metrics for unexpected changes. Lookout for Metrics groups related anomalies, determines their severity, and provides root cause analysis. Use cases include detecting revenue drops, identifying supply chain disruptions, and monitoring system performance degradation.
+
+Amazon SageMaker - ML Services Layer
+Amazon SageMaker is the comprehensive ML platform for building, training, and deploying custom ML models. It is the most extensively tested service in the AWS Certified Machine Learning Engineer exam. SageMaker provides: SageMaker Studio (unified ML IDE), Training Jobs, Processing Jobs, Automatic Model Tuning, Pipelines (MLOps), Feature Store, Model Registry, real-time and batch inference options, Model Monitor for drift detection, Clarify for bias and explainability, and Ground Truth for data labeling. SageMaker supports all major ML frameworks and custom Docker containers.
+
+Amazon Bedrock - Foundation Model Layer
+Amazon Bedrock provides serverless access to foundation models (FMs) from Amazon and leading AI companies through a unified API. It is the primary generative AI service on AWS, enabling developers to build applications on top of large language models, image generation models, and embedding models without managing model infrastructure. Key Bedrock features include: Knowledge Bases (managed RAG), Agents (multi-step task automation), Guardrails (safety and compliance), fine-tuning and continued pre-training, and Model Evaluation. Bedrock is heavily tested in the AWS AI Practitioner exam under Domain 3: Applications of Foundation Models (28% weighting).
+
+AWS Infrastructure for ML
+
+AWS Trainium and AWS Inferentia
+AWS Trainium is a custom ML training chip designed by AWS for cost-effective deep learning training. Trn1 instances powered by Trainium offer up to 50% cost savings over comparable GPU-based instances for training large models. AWS Inferentia is a custom inference chip that delivers high throughput at low cost for deep learning inference. Inf1 and Inf2 instances powered by Inferentia are optimized for production ML inference workloads. Both chips are supported through the AWS Neuron SDK, which compiles models from TensorFlow, PyTorch, and JAX.
+
+Amazon EC2 GPU Instances
+AWS offers NVIDIA GPU instances for ML: P3 (V100 GPUs, NVLink for multi-GPU), P4d (A100 GPUs, highest performance training), G4dn (T4 GPUs, balanced price-performance for inference), G5 (A10G GPUs), and P5 (H100 GPUs for frontier model training). GPU instances are used in SageMaker Training Jobs, SageMaker inference endpoints, and self-managed ML workloads on EC2.
+
+AWS Deep Learning AMIs and Containers
+AWS Deep Learning AMIs (Amazon Machine Images) provide pre-configured EC2 environments with popular ML frameworks (TensorFlow, PyTorch, MXNet, Hugging Face) and GPU drivers pre-installed. AWS Deep Learning Containers are Docker images with ML frameworks optimized for AWS infrastructure. Both are available through SageMaker and directly on EC2, providing a consistent ML development environment.
+
+Amazon S3 for ML Data Storage
+Amazon S3 is the foundation of ML data storage on AWS. S3 stores training datasets, validation sets, test sets, model artifacts, batch inference inputs and outputs, and monitoring baselines. S3 Intelligent-Tiering automatically moves data between access tiers based on usage patterns, optimizing storage costs for large ML datasets. S3 Lifecycle policies automate data archival to Glacier for compliance data retention. SageMaker integrates natively with S3 for all data I/O in training jobs, processing jobs, and inference.
+
+Comparison: When to Use AWS AI Services vs. SageMaker vs. Bedrock
+
+Use AWS Pre-Trained AI Services (Rekognition, Comprehend, Transcribe, etc.) when: your use case matches a standard task (image recognition, sentiment analysis, transcription), you have no ML expertise in your team, you need the fastest time to value, and customization requirements are minimal.
+
+Use Amazon Bedrock when: your application requires natural language generation, conversation, reasoning, or image generation, you want to leverage the capabilities of state-of-the-art foundation models, you need RAG capabilities, and you prefer a managed, serverless experience without training infrastructure.
+
+Use Amazon SageMaker when: you need to train a custom ML model on your own proprietary data, your use case is not served by pre-trained APIs or foundation models, you require full control over model architecture and training process, you are building a production MLOps pipeline with custom models, or you are working with tabular data for classification, regression, or ranking tasks.
+
+This three-tier decision framework appears in both the AI Practitioner and ML Engineer certification exams as a key architectural decision-making concept.
+
+AWS AI/ML Security and Governance Services
+AWS Identity and Access Management (IAM) provides fine-grained access control to all AI/ML services. AWS Key Management Service (KMS) encrypts data at rest for SageMaker artifacts, Bedrock model invocation logs, and S3 training data. Amazon VPC PrivateLink ensures AI service traffic stays within the AWS network. AWS CloudTrail records all API calls to SageMaker and Bedrock for compliance auditing. Amazon Macie discovers and protects sensitive data in S3 ML datasets.

@@ -1,0 +1,58 @@
+Amazon SageMaker - Overview and Key Concepts for ML Engineers
+
+What is Amazon SageMaker?
+Amazon SageMaker is a fully managed machine learning platform that brings together a broad set of capabilities for every step of the ML lifecycle. From data labeling and preparation to model training, tuning, evaluation, deployment, and monitoring, SageMaker provides the tools to build, train, and deploy machine learning models at scale. SageMaker is the primary service tested in the AWS Certified Machine Learning Engineer - Associate exam (MLA-C01).
+
+SageMaker Studio
+SageMaker Studio is an integrated development environment (IDE) for machine learning built on JupyterLab. It provides a unified interface for all SageMaker capabilities including notebooks, experiments, pipelines, model registry, feature store, and monitoring dashboards. SageMaker Studio supports collaboration, version control integration with CodeCommit or GitHub, and built-in kernels for popular ML frameworks including TensorFlow, PyTorch, MXNet, and scikit-learn.
+
+SageMaker Training Jobs
+Training Jobs are the core mechanism for training ML models in SageMaker. A training job specifies: the training script or algorithm, the Docker container image (framework container or custom), input data channels pointing to Amazon S3, the EC2 instance type and count (e.g., ml.p3.2xlarge for GPU training), and the output S3 path for model artifacts. SageMaker handles compute provisioning, data staging, job execution, log streaming to CloudWatch, and model artifact upload automatically. Distributed training across multiple instances is supported using data parallelism and model parallelism strategies.
+
+SageMaker Processing Jobs
+Processing Jobs run data preprocessing, feature engineering, or post-processing scripts on managed compute. Common use cases include running Spark jobs for large-scale data transformation (via SageMaker Processing with Spark), computing statistics and baseline datasets for Model Monitor, and running evaluation scripts after model training. Processing Jobs use the same container and S3 integration patterns as Training Jobs.
+
+SageMaker Automatic Model Tuning (Hyperparameter Optimization)
+Automatic Model Tuning (AMT) automates the search for optimal hyperparameters. You define parameter ranges (continuous, integer, or categorical), the metric to optimize (e.g., validation:accuracy), and a job budget. AMT supports three strategies: Bayesian optimization (uses probabilistic model of the objective function), random search (samples parameter space randomly), and Hyperband (early stopping of poorly performing trials). AMT significantly reduces the time and compute cost of manual hyperparameter search.
+
+SageMaker Pipelines (MLOps)
+SageMaker Pipelines is the CI/CD service for ML workflows. Pipelines define a directed acyclic graph (DAG) of interconnected steps: ProcessingStep (data preprocessing), TrainingStep (model training), TuningStep (hyperparameter optimization), EvaluationStep (model evaluation), RegisterModelStep (register to model registry), and ConditionStep (conditional branching based on metrics). Pipelines support parameterization for reusable templates and can be triggered by events via Amazon EventBridge, on a schedule, or via API.
+
+SageMaker Feature Store
+SageMaker Feature Store is a purpose-built repository for ML features. It maintains both an online store (backed by a low-latency key-value store for real-time feature serving during inference) and an offline store (backed by S3 and queryable via Athena for batch training data retrieval). Feature Store solves the training-serving skew problem by ensuring the same feature computation logic and data are used in both training and inference. Feature groups define the schema, and features can be ingested in batch or streaming via Kinesis Data Streams.
+
+SageMaker Model Registry
+Model Registry is the central repository for managing versioned model artifacts and their metadata. Each model version records the training job that produced it, evaluation metrics, the Docker container for inference, and approval status (Pending, Approved, Rejected). Model Registry enables MLOps governance workflows where a data scientist registers a model, a model approval committee reviews metrics, and approved models are automatically deployed by the CI/CD pipeline. Multiple model packages can be grouped into a Model Package Group representing a single model across versions.
+
+SageMaker Real-Time Inference Endpoints
+Real-time endpoints host ML models behind a persistent HTTPS endpoint for synchronous, low-latency inference. You deploy a model artifact from S3 with a serving container to an endpoint backed by one or more EC2 instances. Endpoints support: multiple production variants for A/B testing with configurable traffic splits, auto-scaling using Application Auto Scaling based on InvocationsPerInstance or custom CloudWatch metrics, and blue/green deployment for zero-downtime model updates. Endpoint invocations are logged to CloudWatch and can be captured to S3 via Data Capture for monitoring.
+
+SageMaker Serverless Inference
+Serverless Inference is a pay-per-use option that automatically scales to zero between requests, eliminating idle compute costs. Ideal for intermittent or unpredictable traffic patterns. Limitations include cold start latency (typically 1-3 seconds for the first request after a period of inactivity) and maximum model size and payload limits. Not suitable for latency-sensitive applications requiring consistent sub-100ms response times.
+
+SageMaker Batch Transform
+Batch Transform runs inference on large datasets stored in S3 without managing a persistent endpoint. It provisions compute, runs inference on the input data in parallel, writes predictions to S3, and terminates compute when complete. Batch Transform is cost-effective for scheduled scoring jobs, offline model evaluation, and preprocessing datasets before storing transformed features. It supports SplitType and JoinSource configuration to handle large inputs and correlate predictions with original records.
+
+SageMaker Model Monitor
+Model Monitor continuously monitors deployed models for drift and degradation. It supports four monitoring types: (1) Data Quality Monitoring detects drift in input feature distributions using statistical metrics (KL divergence, Wasserstein distance, Population Stability Index) compared to a training baseline; (2) Model Quality Monitoring compares model predictions against ground-truth labels when available; (3) Bias Drift Monitoring detects changes in fairness metrics over time using SageMaker Clarify; (4) Feature Attribution Drift Monitoring detects changes in SHAP-based feature importance. Model Monitor emits metrics to Amazon CloudWatch and can trigger alerts via CloudWatch Alarms or SNS.
+
+SageMaker Clarify
+SageMaker Clarify provides bias detection and explainability throughout the ML lifecycle. Pre-training bias analysis computes metrics like Class Imbalance (CI), Difference in Positive Proportions in Labels (DPL), and KL divergence to identify bias in training data before model training. Post-training bias analysis computes metrics like Disparate Impact (DI), Difference in Conditional Acceptance (DCA), and Accuracy Difference to detect bias in model predictions across demographic groups. Clarify uses SHAP (SHapley Additive exPlanations) values for local and global feature importance, explaining individual predictions and overall model behavior.
+
+SageMaker JumpStart
+SageMaker JumpStart is a model hub that provides access to hundreds of pre-trained models from third-party providers (Hugging Face, TensorFlow Hub) and first-party algorithms. JumpStart offers one-click fine-tuning and deployment of popular models including Llama, Falcon, Mistral, and domain-specific models. It also provides solution templates with pre-built ML pipelines for common use cases like fraud detection, demand forecasting, and image classification.
+
+SageMaker Data Wrangler
+Data Wrangler provides a visual interface for data preparation within SageMaker Studio. It connects to 40+ data sources (S3, Athena, Redshift, Feature Store, SaaS platforms), provides 300+ built-in transforms (scaling, encoding, imputation, deduplication), and generates automated data quality reports. Data flows created in Data Wrangler can be exported as SageMaker Processing Jobs, SageMaker Pipelines steps, or Python code for reproducibility.
+
+SageMaker Ground Truth
+Ground Truth is a data labeling service that manages the end-to-end data labeling workflow. It supports labeling tasks including image classification, object detection, semantic segmentation, text classification, named entity recognition, and video annotation. Ground Truth uses active learning (automated labeling for high-confidence examples) to reduce human labeling costs by up to 70%. Labels can be provided by AWS Mechanical Turk workers, private workforce (your employees), or third-party vendors.
+
+SageMaker vs Amazon Bedrock for ML Engineer exam context
+The ML Engineer exam focuses heavily on SageMaker for custom model development. SageMaker is used when you need to train a custom model on your own dataset, optimize a specific architecture, implement custom training loops, or build a complete MLOps pipeline. Amazon Bedrock is relevant in the ML Engineer context as an option for the inference layer when the use case can be served by an existing foundation model, avoiding the need to train from scratch. ML engineers must understand the trade-offs: Bedrock offers faster time-to-value with foundation models but less control; SageMaker offers full control over training and architecture but requires more ML expertise and operational overhead.
+
+Key SageMaker instance types for training
+For CPU training: ml.m5 series (general purpose), ml.c5 series (compute optimized). For GPU training: ml.p3 series (NVIDIA V100), ml.p4d series (NVIDIA A100), ml.g4dn series (NVIDIA T4, cost-effective for inference). For distributed training: ml.p4d.24xlarge with NVLink for large model training. Instance selection should consider memory requirements (model size + batch size), GPU memory for large models, and inter-instance networking bandwidth for multi-node training.
+
+SageMaker Experiments and Lineage
+SageMaker Experiments provides experiment tracking for ML development. Each training run is captured as a Trial within an Experiment, recording hyperparameters, metrics, and artifact locations. SageMaker ML Lineage Tracking automatically records the chain of custody from raw data through feature transformation, training, and deployment, providing a complete audit trail for regulatory compliance and reproducibility.

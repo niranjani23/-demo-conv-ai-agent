@@ -1,0 +1,63 @@
+AWS Certified AI Practitioner (AIF-C01) Exam Guide
+
+The AWS Certified AI Practitioner exam validates knowledge of AI, ML, and generative AI concepts and their practical applications on AWS. The exam is intended for individuals who perform in roles adjacent to AI and ML, or those seeking to develop foundational knowledge of AI-related concepts.
+
+Domain 1: Fundamentals of AI and ML (20%)
+
+Domain 1 covers the core concepts of artificial intelligence and machine learning. Candidates are expected to understand basic AI terminology, common ML problem types such as classification, regression, clustering, and recommendation, and the general lifecycle of an ML project from data collection through deployment.
+
+Supervised learning involves training a model on labeled data where the correct output is known. Examples include spam detection (classification) and house price prediction (regression). Unsupervised learning finds hidden patterns in unlabeled data, such as customer segmentation via k-means clustering.
+
+Reinforcement learning trains agents through a system of rewards and penalties. An agent learns an optimal policy by interacting with an environment. Common applications include game playing, robotics, and autonomous vehicle control.
+
+The ML lifecycle includes data collection, data preprocessing, feature engineering, model training, model evaluation, and deployment. Key metrics include accuracy, precision, recall, F1 score, AUC-ROC for classification, and RMSE and MAE for regression tasks.
+
+Underfitting occurs when a model is too simple to capture the underlying patterns in data, resulting in high bias and poor training performance. Overfitting occurs when a model memorizes training data but fails to generalize to new data, resulting in high variance. Regularization, cross-validation, and dropout are common techniques to combat overfitting.
+
+Domain 2: Fundamentals of Generative AI (24%)
+
+Generative AI refers to machine learning models that can generate new content including text, images, audio, and code. These models learn the statistical patterns of training data and generate outputs that resemble that data. Large language models (LLMs) are the most prominent example, trained on massive text corpora to predict and generate human-like text.
+
+Foundation models are large-scale AI models trained on broad datasets that can be adapted to a wide range of downstream tasks. Examples include GPT series, Claude, Llama, Titan, and Jurassic. Foundation models are characterized by their scale, general-purpose capabilities, and ability to be fine-tuned or prompted for specific tasks.
+
+Transformer architecture underlies most modern foundation models. Transformers use self-attention mechanisms to weigh the importance of different tokens in a sequence when making predictions. The attention mechanism allows the model to capture long-range dependencies that earlier RNN-based architectures struggled with.
+
+Prompt engineering is the practice of designing input prompts to elicit desired outputs from a foundation model without modifying the model weights. Techniques include zero-shot prompting (asking directly), few-shot prompting (providing examples), chain-of-thought prompting (asking the model to reason step by step), and role prompting (assigning a persona).
+
+Retrieval-Augmented Generation (RAG) combines a retrieval system with a generative model. Instead of relying solely on the model's parametric knowledge, RAG retrieves relevant documents from an external knowledge base and includes them in the model's context window. This allows the model to answer questions about up-to-date or proprietary information.
+
+Domain 3: Applications of Foundation Models (28%)
+
+Amazon Bedrock is a fully managed service that provides access to foundation models from Amazon and third-party providers including Anthropic, Meta, Mistral, Cohere, and Stability AI via a single API. Bedrock allows developers to build and scale generative AI applications without managing infrastructure.
+
+Amazon Bedrock Knowledge Bases automates the RAG pipeline. You provide an S3 data source, choose an embedding model, and Bedrock automatically chunks documents, creates vector embeddings, stores them in a supported vector database (OpenSearch Serverless, Aurora, Pinecone, Redis Enterprise), and handles retrieval at inference time.
+
+Amazon Bedrock Agents allows foundation models to plan and execute multi-step tasks by connecting to APIs and data sources. Agents use a ReAct (Reasoning + Acting) loop to decide which action to take, call the appropriate tool, observe the result, and continue reasoning until the task is complete.
+
+Amazon Bedrock Guardrails allows you to implement safeguards for your generative AI applications. Guardrails can filter harmful content, detect and redact sensitive PII, prevent prompt injection attacks, and restrict topics that are off-limits for your use case.
+
+Fine-tuning adapts a pre-trained foundation model to a specific domain or task by continuing training on a smaller, task-specific dataset. Amazon Bedrock supports fine-tuning for select models. Fine-tuning is appropriate when you have high-quality labeled examples and the model's default behavior is insufficient for your use case.
+
+Domain 4: Guidelines for Responsible AI (14%)
+
+AWS defines Responsible AI around eight dimensions: fairness, explainability, privacy and security, safety, controllability, veracity and robustness, governance, and transparency. These principles guide how AWS develops its own AI services and expects customers to use them.
+
+Bias in AI models can arise from biased training data, biased labeling, or biased evaluation metrics. Amazon SageMaker Clarify detects bias in training data and model predictions. It computes bias metrics such as class imbalance, demographic parity difference, and disparate impact across demographic groups.
+
+Explainability refers to the ability to understand why a model makes a particular prediction. SageMaker Clarify supports SHAP (SHapley Additive exPlanations) values to attribute feature importance for individual predictions. Explainability is critical in regulated industries such as finance and healthcare.
+
+AI systems should include human oversight mechanisms, particularly for high-stakes decisions. This includes human-in-the-loop review workflows, confidence thresholds below which predictions are escalated to humans, audit logging, and the ability to override or correct model outputs.
+
+Domain 5: Security, Compliance, and Governance for AI (14%)
+
+Security best practices for AI workloads on AWS include encrypting data at rest and in transit using AWS KMS, using VPC endpoints to keep traffic off the public internet, applying least-privilege IAM policies, and enabling AWS CloudTrail for API audit logging.
+
+AWS Artifact provides access to AWS compliance reports and agreements. AWS Config continuously monitors and records AWS resource configurations. AWS Security Hub provides a comprehensive view of security alerts and compliance status across your AWS accounts.
+
+Amazon Bedrock supports model invocation logging, allowing you to capture inputs and outputs of model calls to Amazon CloudWatch Logs or S3 for audit and compliance purposes. This is important for regulated industries that must retain records of AI-assisted decisions.
+
+AWS AI services overview: Amazon Rekognition provides image and video analysis including object detection, facial analysis, celebrity recognition, and content moderation. Amazon Comprehend is a natural language processing service that performs sentiment analysis, entity recognition, topic modeling, and language detection.
+
+Amazon Textract extracts text and structured data from scanned documents including forms and tables. It goes beyond simple OCR to identify the structure of the document. Amazon Polly converts text to lifelike speech using deep learning, supporting dozens of voices and languages. Amazon Lex provides conversational interfaces (chatbots) using the same technology that powers Alexa.
+
+Amazon Transcribe converts speech to text with support for custom vocabularies and speaker identification. Amazon Translate provides neural machine translation between languages. Amazon Forecast uses machine learning to generate accurate time-series forecasts. Amazon Personalize creates real-time personalization and recommendation systems without requiring ML expertise.
