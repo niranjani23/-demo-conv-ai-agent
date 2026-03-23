@@ -12,7 +12,7 @@ export const ragTool = createTool({
 
   execute: async ({ query, certification, topK = 5 }) => {
     await warmFlexIndex()
-    const filter = certification ? { certification } : {}
+    const filter: Record<string, string> = certification ? { certification } : {}
     const results = await hybridSearch(query, topK, filter)
 
     if (results.length === 0) {

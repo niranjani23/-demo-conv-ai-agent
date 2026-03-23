@@ -1,26 +1,40 @@
 'use client'
-import { useChat }       from 'ai/react'
-import { useEffect, useRef } from 'react'
-import { MessageBubble } from './MessageBubble'
-import { ChatInput }     from './ChatInput'
-import { ToolIndicator } from './ToolIndicator'
+import { useChat }               from '@ai-sdk/react'
+import { TextStreamChatTransport } from 'ai'
+import { useEffect, useRef, useState } from 'react'
+import { MessageBubble }         from './MessageBubble'
+import { ChatInput }             from './ChatInput'
+import { ToolIndicator }         from './ToolIndicator'
 
 export function ChatWindow() {
-  const bottomRef = useRef<HTMLDivElement>(null)
-  const { messages, input, handleSubmit,
-          isLoading, setInput } = useChat({
-    api:  '/api/chat',
-    body: { userId: 'user-1' }
+  const bottomRef           = useRef<HTMLDivElement>(null)
+  const [input, setInput]   = useState('')
+
+  const { messages, sendMessage, status } = useChat({
+    transport: new TextStreamChatTransport({
+      api:  '/api/chat',
+      body: { userId: 'user-1' },
+    }),
   })
+
+  const isLoading = status === 'submitted' || status === 'streaming'
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages])
 
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault()
+    const text = input.trim()
+    if (!text || isLoading) return
+    sendMessage({ text })
+    setInput('')
+  }
+
   const suggestions = [
     'What are the AWS AI Practitioner exam domains?',
     'Explain SageMaker vs Bedrock for the ML Engineer exam',
-    'What is the weather in San Francisco?'
+    'What is the weather in San Francisco?',
   ]
 
   return (
@@ -44,7 +58,12 @@ export function ChatWindow() {
         ))}
         {isLoading && (
           <ToolIndicator
-            lastMessage={messages[messages.length - 1]?.content ?? ''}
+            lastMessage={
+              messages[messages.length - 1]?.parts
+                .filter((p: any) => p.type === 'text')
+                .map((p: any) => p.text as string)
+                .join('') ?? ''
+            }
           />
         )}
         <div ref={bottomRef} />
