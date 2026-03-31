@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "Bash(npx tsx:*)",
+      "Bash(curl -s http://localhost:3000/api/health)",
+      "Bash(curl:*)",
+      "Bash(ls:*)",
+      "Bash(npx vercel:*)",
+      "Bash(gh auth:*)",
+      "Bash(index \")",
+      "Bash(grep -r useChat C:UsersniranOneDriveDocumentsNiranjani-Personaldemo-conv-ai-agentnode_modulesaidist --include=*.d.ts -l)",
+      "Bash(node:*)",
+      "Bash(grep -r useChat C:/Users/niran/OneDrive/Documents/Niranjani-Personal/demo-conv-ai-agent/node_modules/ai/ --include=*.d.ts -l)"
+    ]
+  }
+}
