@@ -2,7 +2,7 @@
 
 An AI-powered study assistant for the AWS AI Practitioner (AIF-C01) and ML Engineer Associate (MLA-C01) certifications, built with Mastra agent orchestration, hybrid RAG search, and live weather via a custom tool.
 
-**Live demo:** _add your Vercel URL here after deployment_
+**Live demo:**
 
 ---
 
